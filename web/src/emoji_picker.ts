@@ -130,13 +130,23 @@ class UserStatusSession {
 
     update_the_status_emoji_for_our_user(emoji_name: string): void {
         // THIS IS THE MAIN POINT OF THE EXERCISE!
-        let emoji_info = {
+        const emoji_details = emoji.get_emoji_details_by_name(emoji_name);
+        const is_realm_emoji =
+            emoji_details.reaction_type === "realm_emoji" ||
+            emoji_details.reaction_type === "zulip_extra_emoji";
+
+        const emoji_info = {
             emoji_name,
             emoji_alt_code: user_settings.emojiset === "text",
+            emoji_unicode:
+                user_settings.emojiset === "unicode" && !is_realm_emoji
+                    ? emoji_details.emoji_code
+                          .split("-")
+                          .map((hex) => String.fromCodePoint(Number.parseInt(hex, 16)))
+                          .join("")
+                    : undefined,
+            ...emoji_details,
         };
-        if (!emoji_info.emoji_alt_code) {
-            emoji_info = {...emoji_info, ...emoji.get_emoji_details_by_name(emoji_name)};
-        }
         user_status_ui.set_selected_emoji_info(emoji_info);
         user_status_ui.update_button();
         user_status_ui.toggle_clear_status_button();

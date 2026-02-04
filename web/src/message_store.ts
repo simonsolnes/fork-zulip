@@ -151,6 +151,7 @@ export type MessageCleanReaction = {
     emoji_alt_code: boolean;
     emoji_code: string;
     emoji_name: string;
+    emoji_unicode?: string;
     is_realm_emoji: boolean;
     label: string;
     local_id: string;

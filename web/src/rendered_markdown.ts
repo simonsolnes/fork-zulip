@@ -22,6 +22,7 @@ import * as rows from "./rows.ts";
 import * as rtl from "./rtl.ts";
 import * as sub_store from "./sub_store.ts";
 import * as timerender from "./timerender.ts";
+import * as ui_util from "./ui_util.ts";
 import * as user_groups from "./user_groups.ts";
 import {user_settings} from "./user_settings.ts";
 import * as util from "./util.ts";
@@ -392,5 +393,11 @@ export const update_elements = ($content: JQuery): void => {
             })
             .contents()
             .unwrap();
+    }
+
+    // Display emoji as unicode characters if user_settings.emojiset is 'unicode'.
+    // This lets the system font renderer display the emoji.
+    if (user_settings.emojiset === "unicode") {
+        ui_util.convert_unicode_eligible_emoji_to_unicode($content);
     }
 };

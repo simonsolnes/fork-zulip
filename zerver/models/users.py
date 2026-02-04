@@ -156,9 +156,11 @@ class UserBaseSettings(models.Model):
     GOOGLE_EMOJISET = "google"
     TEXT_EMOJISET = "text"
     TWITTER_EMOJISET = "twitter"
+    UNICODE_EMOJISET = "unicode"
     EMOJISET_CHOICES = (
         (GOOGLE_EMOJISET, "Google"),
         (TWITTER_EMOJISET, "Twitter"),
+        (UNICODE_EMOJISET, "Unicode"),
         (TEXT_EMOJISET, "Plain text"),
     )
     emojiset = models.CharField(default=GOOGLE_EMOJISET, choices=EMOJISET_CHOICES, max_length=20)
