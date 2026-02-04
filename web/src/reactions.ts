@@ -22,6 +22,21 @@ import {user_settings} from "./user_settings.ts";
 
 const waiting_for_server_request_ids = new Set<string>();
 
+// Convert emoji code (hex codepoint) to unicode character string.
+// For example, "1f604" becomes "😄" and "1f44d-1f3fb" becomes "👍🏻".
+function emoji_code_to_unicode(emoji_code: string): string {
+    return emoji_code
+        .split("-")
+        .map((hex) => {
+            const codepoint = Number.parseInt(hex, 16);
+            if (Number.isNaN(codepoint) || codepoint < 0 || codepoint > 0x10ffff) {
+                return "";
+            }
+            return String.fromCodePoint(codepoint);
+        })
+        .join("");
+}
+
 export type ReactionEvent = {
     message_id: number;
     user_id: number;
@@ -373,6 +388,11 @@ export let insert_new_reaction = (
     const reaction_class =
         user_id === current_user.user_id ? "message_reaction reacted" : "message_reaction";
 
+    const emoji_unicode =
+        user_settings.emojiset === "unicode" && !is_realm_emoji
+            ? emoji_code_to_unicode(emoji_details.emoji_code)
+            : undefined;
+
     const context = {
         message_id: message.id,
         ...emoji_details,
@@ -380,6 +400,7 @@ export let insert_new_reaction = (
         label: new_label,
         local_id: get_local_reaction_id(clean_reaction_object),
         emoji_alt_code: user_settings.emojiset === "text",
+        emoji_unicode,
         is_realm_emoji,
         vote_text: "", // Updated below
         class: reaction_class,
@@ -620,12 +641,17 @@ function make_clean_reaction({
     const is_realm_emoji =
         emoji_details.reaction_type === "realm_emoji" ||
         emoji_details.reaction_type === "zulip_extra_emoji";
+    const emoji_unicode =
+        user_settings.emojiset === "unicode" && !is_realm_emoji
+            ? emoji_code_to_unicode(emoji_details.emoji_code)
+            : undefined;
 
     return {
         local_id,
         user_ids,
         ...emoji_details,
         emoji_alt_code,
+        emoji_unicode,
         is_realm_emoji,
         ...build_reaction_data(user_ids, emoji_name, should_display_reactors),
     };

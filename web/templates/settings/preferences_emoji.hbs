@@ -21,6 +21,8 @@
                     <span class="right">
                         {{#if (eq this.key "text") }}
                         <span class="emoji_alt_code">&nbsp;:relaxed:</span>
+                        {{else if (eq this.key "unicode") }}
+                        <span class="emoji_unicode_sample">&#x1F604; &#x1F44D; &#x1F680; &#x1F389;</span>
                         {{else}}
                         <img class="emoji" src="/static/generated/emoji/images-{{this.key}}-64/1f604.png" />
                         <img class="emoji" src="/static/generated/emoji/images-{{this.key}}-64/1f44d.png" />

@@ -1,6 +1,8 @@
 {{#if selected_emoji}}
     {{#if selected_emoji.emoji_alt_code}}
         <div class="emoji_alt_code">&nbsp;:{{selected_emoji.emoji_name}}:</div>
+    {{else if selected_emoji.emoji_unicode}}
+        <div class="emoji selected-emoji emoji_unicode">{{selected_emoji.emoji_unicode}}</div>
     {{else if selected_emoji.url}}
         <img src="{{selected_emoji.url}}" class="emoji selected-emoji" />
     {{else}}

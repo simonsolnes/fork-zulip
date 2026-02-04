@@ -75,6 +75,15 @@
             margin: 1px 3px;
             font-size: 0.8em;
         }
+
+        .emoji_unicode {
+            /* Apply the same margins as on graphical emoji. */
+            margin: 1px 3px;
+            /* Let system font render the emoji at a natural size. */
+            font-size: 1em;
+            /* Ensure emoji renders as intended with no special styling. */
+            font-family: inherit;
+        }
     }
 
     .message_reaction_count {
